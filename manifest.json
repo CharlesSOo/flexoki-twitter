@@ -1,0 +1,11 @@
+{
+  "name": "Flexoki Twitter",
+  "version": "1.0",
+  "manifest_version": 3,
+  "description": "Flexoki theme for Twitter/X - Paper by day, Dark by night",
+  "content_scripts": [{
+    "matches": ["https://twitter.com/*", "https://x.com/*", "https://mobile.twitter.com/*"],
+    "css": ["content.css"],
+    "run_at": "document_start"
+  }]
+}

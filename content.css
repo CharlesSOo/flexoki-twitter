@@ -1,0 +1,121 @@
+/*
+ * Flexoki Twitter
+ * Paper (light) / Dark (dark)
+ * Keep: What's happening, Live on X, Today's News
+ */
+
+/* Light Mode - Flexoki Paper */
+body,
+#react-root > div,
+[data-testid="primaryColumn"],
+[data-testid="sidebarColumn"],
+header[role="banner"] {
+  background-color: #FFFCF0 !important;
+}
+
+/* Search bar - make all wrappers transparent */
+[data-testid="sidebarColumn"] > div,
+[data-testid="sidebarColumn"] > div > div,
+[data-testid="sidebarColumn"] > div > div > div,
+[data-testid="sidebarColumn"] > div > div > div > div,
+[data-testid="sidebarColumn"] > div > div > div > div > div,
+[data-testid="sidebarColumn"] > div > div > div > div > div > div,
+[data-testid="sidebarColumn"] form[role="search"],
+[data-testid="sidebarColumn"] form[role="search"] > div,
+[data-testid="sidebarColumn"] form[role="search"] > div > div {
+  background-color: transparent !important;
+}
+/* Only the actual search input container gets cream */
+[data-testid="sidebarColumn"] form[role="search"] > div:nth-child(1) > div {
+  background-color: #F2F0E5 !important;
+  border-radius: 9999px;
+}
+
+/* Sidebar sections - paper background */
+[data-testid="sidebarColumn"] section,
+[data-testid="sidebarColumn"] aside {
+  background-color: #FFFCF0 !important;
+}
+
+/* Live on X / Today's News - gold accent background */
+[data-testid="sidebarColumn"] section:has([href*="live"]),
+[data-testid="sidebarColumn"] section:has([href*="broadcast"]),
+[data-testid="sidebarColumn"] section:has([href*="/i/spaces"]),
+[data-testid="sidebarColumn"] aside:has([href*="live"]),
+[data-testid="sidebarColumn"] aside:has([href*="/i/spaces"]) {
+  background-color: #FAE4C6 !important;
+  border-color: #D0A215 !important;
+}
+
+/* Dark Mode - Flexoki Dark */
+@media (prefers-color-scheme: dark) {
+  body,
+  #react-root > div,
+  [data-testid="primaryColumn"],
+  [data-testid="sidebarColumn"],
+  header[role="banner"] {
+    background-color: #1C1B1A !important;
+  }
+
+  [data-testid="sidebarColumn"] > div,
+  [data-testid="sidebarColumn"] > div > div,
+  [data-testid="sidebarColumn"] > div > div > div,
+  [data-testid="sidebarColumn"] > div > div > div > div,
+  [data-testid="sidebarColumn"] > div > div > div > div > div,
+  [data-testid="sidebarColumn"] > div > div > div > div > div > div,
+  [data-testid="sidebarColumn"] form[role="search"],
+  [data-testid="sidebarColumn"] form[role="search"] > div,
+  [data-testid="sidebarColumn"] form[role="search"] > div > div {
+    background-color: transparent !important;
+  }
+  [data-testid="sidebarColumn"] form[role="search"] > div:nth-child(1) > div {
+    background-color: #282726 !important;
+  }
+
+  [data-testid="sidebarColumn"] section,
+  [data-testid="sidebarColumn"] aside {
+    background-color: #1C1B1A !important;
+  }
+
+  [data-testid="sidebarColumn"] section:has([href*="live"]),
+  [data-testid="sidebarColumn"] section:has([href*="broadcast"]),
+  [data-testid="sidebarColumn"] section:has([href*="/i/spaces"]),
+  [data-testid="sidebarColumn"] aside:has([href*="live"]),
+  [data-testid="sidebarColumn"] aside:has([href*="/i/spaces"]) {
+    background-color: #3D3A30 !important;
+    border-color: #AD8301 !important;
+  }
+}
+
+/* Hide Promoted Posts */
+[data-testid="placementTracking"] {
+  display: none !important;
+}
+
+/* Hide Who to Follow / You might like - but NOT Live on X */
+[data-testid="sidebarColumn"] aside[role="complementary"]:not(:has([href*="live"])):not(:has([href*="broadcast"])):not(:has([href*="/i/spaces"])) {
+  display: none !important;
+}
+
+/* Hide any section with user recommendations */
+[data-testid="sidebarColumn"] section:has([data-testid="UserCell"]) {
+  display: none !important;
+}
+
+/* Hide Topics to Follow */
+[data-testid="sidebarColumn"] a[href*="/i/topics"],
+[data-testid="sidebarColumn"] a[href*="topics_selector"] {
+  display: none !important;
+}
+
+/* Hide Premium upsell */
+[data-testid="sidebarColumn"] a[href*="premium_sign_up"],
+[data-testid="sidebarColumn"] a[href*="/i/verified"] {
+  display: none !important;
+}
+
+/* Hide Subscribe to Premium section */
+[data-testid="sidebarColumn"] section:has(a[href*="premium"]) {
+  display: none !important;
+}
+
