@@ -22,9 +22,13 @@ header[role="banner"] {
   background-color: #FFFCF0 !important;
 }
 
-/* Search bar wrapper - just target the search form ancestors */
-[data-testid="sidebarColumn"] > div:first-child,
-[data-testid="sidebarColumn"] > div:first-child > div,
+/* Sidebar wrapper divs - make transparent */
+[data-testid="sidebarColumn"] > div,
+[data-testid="sidebarColumn"] > div > div,
+[data-testid="sidebarColumn"] > div > div > div,
+[data-testid="sidebarColumn"] > div > div > div > div,
+[data-testid="sidebarColumn"] > div > div > div > div > div,
+[data-testid="sidebarColumn"] > div > div > div > div > div > div,
 [data-testid="sidebarColumn"] form[role="search"],
 [data-testid="sidebarColumn"] form[role="search"] > div,
 [data-testid="sidebarColumn"] form[role="search"] > div > div {
@@ -120,6 +124,12 @@ article:has(span[data-testid="placementTracking"] ~ div [href="/settings/ads_pre
 
 /* Hide Subscribe to Premium section */
 [data-testid="sidebarColumn"] section:has(a[href*="premium"]) {
+  display: none !important;
+}
+
+/* Hide empty sidebar containers (Who to Follow wrapper) */
+[data-testid="sidebarColumn"] aside[aria-label="Who to follow"],
+[data-testid="sidebarColumn"] aside:has([data-testid="UserCell"]) {
   display: none !important;
 }
 
