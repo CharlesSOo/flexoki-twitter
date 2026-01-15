@@ -4,22 +4,27 @@
  * Keep: What's happening, Live on X, Today's News
  */
 
+/* Post button - Flexoki green */
+[data-testid="SideNav_NewTweet_Button"],
+[data-testid="tweetButtonInline"] {
+  background-color: #66800B !important;
+}
+[data-testid="SideNav_NewTweet_Button"]:hover,
+[data-testid="tweetButtonInline"]:hover {
+  background-color: #879A39 !important;
+}
+
 /* Light Mode - Flexoki Paper */
 body,
-#react-root > div,
 [data-testid="primaryColumn"],
 [data-testid="sidebarColumn"],
 header[role="banner"] {
   background-color: #FFFCF0 !important;
 }
 
-/* Search bar - make all wrappers transparent */
-[data-testid="sidebarColumn"] > div,
-[data-testid="sidebarColumn"] > div > div,
-[data-testid="sidebarColumn"] > div > div > div,
-[data-testid="sidebarColumn"] > div > div > div > div,
-[data-testid="sidebarColumn"] > div > div > div > div > div,
-[data-testid="sidebarColumn"] > div > div > div > div > div > div,
+/* Search bar wrapper - just target the search form ancestors */
+[data-testid="sidebarColumn"] > div:first-child,
+[data-testid="sidebarColumn"] > div:first-child > div,
 [data-testid="sidebarColumn"] form[role="search"],
 [data-testid="sidebarColumn"] form[role="search"] > div,
 [data-testid="sidebarColumn"] form[role="search"] > div > div {
@@ -50,7 +55,6 @@ header[role="banner"] {
 /* Dark Mode - Flexoki Dark */
 @media (prefers-color-scheme: dark) {
   body,
-  #react-root > div,
   [data-testid="primaryColumn"],
   [data-testid="sidebarColumn"],
   header[role="banner"] {
@@ -87,8 +91,8 @@ header[role="banner"] {
   }
 }
 
-/* Hide Promoted Posts */
-[data-testid="placementTracking"] {
+/* Hide Promoted Posts - target the "Promoted" label ancestor */
+article:has(span[data-testid="placementTracking"] ~ div [href="/settings/ads_preferences"]) {
   display: none !important;
 }
 
